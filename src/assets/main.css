@@ -1,32 +1,13 @@
-@import './base.css';
-@import './animate.css';
-@import './link.css';
-
-* {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.v-btn {
-    text-transform: none;
-}
-
-.project-list-item {
-    padding: 0 !important;
-    padding-inline: 0 !important;
-}
-
-.project-list-item .v-list-item__prepend {
-    height: 100%;
-}
-
-@media screen and (max-width: 450px) {
-    .v-timeline-divider {
-        display: none;
-    }
-
-    .v-timeline-item__body {
-        padding: 0 !important;
-    }
+body {
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
+  background: #f7f5f1;
 }

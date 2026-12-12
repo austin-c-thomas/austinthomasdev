@@ -8,8 +8,10 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+legacy/**/node_modules
 .DS_Store
 dist
+legacy/**/dist
 dist-ssr
 coverage
 *.local

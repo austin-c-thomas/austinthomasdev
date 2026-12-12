@@ -1,7 +1,6 @@
-# example netlify.toml
+# Netlify publishes the root Vue app only (legacy/ is not in dist).
 [build]
   command = "npm run build-only"
-  functions = "netlify/functions"
   publish = "dist"
 
   ## Uncomment to use this redirect for Single Page Applications like create-react-app.
