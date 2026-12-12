@@ -3,14 +3,18 @@
   <main>
     <HeroSection />
 
+    <CaseStudySection
+      v-for="project in projects"
+      :key="project.id"
+      :project="project"
+    />
+
     <section
-      v-for="section in contentSections"
-      :id="section.id"
-      :key="section.id"
+      id="about"
       class="section-placeholder page"
-      :aria-label="section.navLabel"
+      aria-label="About"
     >
-      <h2>{{ section.navLabel }}</h2>
+      <h2>About</h2>
     </section>
   </main>
 </template>
@@ -18,7 +22,6 @@
 <script setup>
 import SiteNav from '@/components/SiteNav.vue'
 import HeroSection from '@/components/HeroSection.vue'
-import { navSections } from '@/content/nav.js'
-
-const contentSections = navSections.filter((section) => section.id !== 'hero')
+import CaseStudySection from '@/components/CaseStudySection.vue'
+import { projects } from '@/content/projects.js'
 </script>
