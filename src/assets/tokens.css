@@ -1,0 +1,42 @@
+:root {
+  /* Surfaces: light paper with quiet atmosphere (not a flat fill) */
+  --color-paper: #f4f1ea;
+  --color-ink: #1a1f1e;
+  --color-ink-muted: #4a524f;
+  --color-accent: #0f6b6b;
+  --color-accent-hover: #0c5555;
+  --color-border: rgba(26, 31, 30, 0.12);
+  --page-atmosphere:
+    radial-gradient(120% 80% at 12% -10%, rgba(15, 107, 107, 0.09), transparent 55%),
+    radial-gradient(90% 60% at 100% 0%, rgba(26, 31, 30, 0.05), transparent 50%),
+    linear-gradient(180deg, #f7f4ee 0%, var(--color-paper) 40%, #efebe3 100%);
+
+  --font-display: "Newsreader", "Source Serif 4", Georgia, serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+
+  --font-size-display: clamp(2.5rem, 5vw, 3.75rem);
+  --font-size-h2: clamp(1.75rem, 3vw, 2.25rem);
+  --font-size-lead: clamp(1.125rem, 2vw, 1.35rem);
+  --font-size-body: 1.0625rem;
+  --font-size-small: 0.9375rem;
+  --font-size-nav: 0.9375rem;
+
+  --line-height-display: 1.15;
+  --line-height-body: 1.6;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  --content-max: 42rem;
+  --page-max: 72rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --nav-height: 3.5rem;
+  --focus-ring: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-accent);
+}

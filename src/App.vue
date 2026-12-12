@@ -1,13 +1,24 @@
 <template>
-  <main class="app-shell">
-    <h1>Austin Thomas</h1>
-    <p>personal-site-v2 scaffold</p>
+  <SiteNav />
+  <main>
+    <HeroSection />
+
+    <section
+      v-for="section in contentSections"
+      :id="section.id"
+      :key="section.id"
+      class="section-placeholder page"
+      :aria-label="section.navLabel"
+    >
+      <h2>{{ section.navLabel }}</h2>
+    </section>
   </main>
 </template>
 
-<style scoped>
-.app-shell {
-  min-height: 100vh;
-  padding: 2rem;
-}
-</style>
+<script setup>
+import SiteNav from '@/components/SiteNav.vue'
+import HeroSection from '@/components/HeroSection.vue'
+import { navSections } from '@/content/nav.js'
+
+const contentSections = navSections.filter((section) => section.id !== 'hero')
+</script>
