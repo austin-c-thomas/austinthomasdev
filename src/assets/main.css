@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './motion.css';
 
 *,
 *::before,
@@ -10,6 +11,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -21,11 +23,10 @@ html {
 body {
   font-family: var(--font-body);
   font-size: var(--font-size-body);
+  font-weight: 500;
   line-height: var(--line-height-body);
   color: var(--color-ink);
-  background: var(--page-atmosphere);
-  background-color: var(--color-paper);
-  background-attachment: fixed;
+  background: var(--color-paper);
   min-height: 100vh;
 }
 
@@ -39,7 +40,12 @@ a:hover {
 
 :focus-visible {
   outline: none;
-  box-shadow: var(--focus-ring);
+  box-shadow: var(--focus-ring-light);
+}
+
+/* Sections only take programmatic focus from nav links; a ring around a whole section is noise. */
+section[tabindex="-1"]:focus-visible {
+  box-shadow: none;
 }
 
 .page {
@@ -48,15 +54,19 @@ a:hover {
   padding-inline: var(--page-gutter);
 }
 
-.section-placeholder {
-  min-height: 70vh;
-  padding-block: var(--space-8);
-  border-top: 1px solid var(--color-border);
+.site-main {
+  background: var(--color-paper);
 }
 
-.section-placeholder h2 {
-  font-family: var(--font-display);
-  font-size: var(--font-size-h2);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+@media (max-width: 449px) {
+  :root {
+    --font-size-body: 1rem;
+    --space-8: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 4rem;
+  }
 }

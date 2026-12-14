@@ -2,7 +2,7 @@ import { links as aboutLinks } from '@/content/about.js'
 
 export const name = 'Austin Thomas'
 
-export const roleLabel = 'Senior Software Engineer, Applied AI'
+export const roleLabel = 'Senior Software Engineer · San Diego, CA'
 
 export const links = {
   email: aboutLinks.email,
@@ -12,24 +12,24 @@ export const links = {
 }
 
 export const hero = {
-  headline: 'I build AI tools that take real work off people\'s plates.',
-  support:
-    'Since putting Ezoic\'s first LLM into production in 2023, I\'ve built and owned the systems behind support, triage, and site quality.',
+  headline: 'Austin Thomas',
+  tagline: 'I build production systems end to end, and I measure whether they worked.',
+  statement:
+    'Since 2021 I\'ve built the platform behind publisher support at Ezoic: Go services, Vue apps, the AWS infrastructure under them, and the AI agents that now handle about three quarters of inbound support. The AI work alone has saved more than 21,000 staff hours.',
   primaryCta: {
-    label: 'Resume',
+    label: 'View resume',
     href: links.resume,
     external: true,
   },
-  secondaryCtas: [
-    {
-      label: 'See the work',
-      href: '#agent-engine',
-      external: false,
-    },
-    {
-      label: 'Email',
-      href: links.email,
-      external: false,
-    },
-  ],
+  secondaryCta: {
+    label: 'See projects',
+    href: '#projects',
+    external: false,
+  },
+}
+
+export const contact = {
+  title: 'Let\'s talk.',
+  blurb:
+    'If you\'re hiring for a senior engineering role, or want to compare notes on agents and evals, email is the fastest way to reach me.',
 }

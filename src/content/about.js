@@ -1,10 +1,26 @@
 export const about = {
   paragraphs: [
-    'I\'m a Senior Software Engineer, Applied AI, based near San Diego in San Marcos, CA. I work on publisher support and success systems at Ezoic, an ad-tech platform for website publishers.',
-    'I came into software through a bootcamp after a B.S. in Business Administration (Entrepreneurship). That background still shapes how I pick problems: product instinct first, then the systems that make the outcome stick.',
-    'The resume PDF has the full timeline and older work. This page focuses on the AI systems I\'ve built and owned since 2023.',
+    'I lead engineering for Publisher Success & Support at Ezoic. I set the roadmap with product and support, run architecture reviews, and still write a lot of the code for the systems I own.',
+    'I got here sideways. I studied business (entrepreneurship), then came into software through a bootcamp in 2021. It shows in how I work: before I build something I want to know who it\'s for and what it should change, and after it ships I track whether it did.',
+    'I like owning the whole thing: the schema, the service, the UI, the Terraform, the alarms. If I built it, I want to be the first to know when it breaks.',
+    'Outside work I\'m a husband and a dad of two, and we spend as much time outside as we can.',
   ],
-  contactBlurb: 'Want to talk about the work? Reach me here.',
+  facts: [
+    { label: 'Based in', value: 'San Marcos, CA' },
+    { label: 'At Ezoic since', value: '2021' },
+    { label: 'Focus', value: 'Full stack + applied AI' },
+  ],
+  stackLabel: 'What I work with',
+  stack: [
+    { group: 'Backend', items: ['Go', 'PHP', 'MySQL'] },
+    { group: 'Frontend', items: ['Vue 3', 'TypeScript', 'JavaScript'] },
+    { group: 'Infrastructure', items: ['AWS', 'Terraform', 'Docker'] },
+    {
+      group: 'AI',
+      items: ['OpenAI + Anthropic APIs', 'Agent pipelines', 'Evaluation frameworks', 'OpenSearch vector + hybrid'],
+    },
+  ],
+  photoAlt: 'Austin Thomas',
 }
 
 export const links = {

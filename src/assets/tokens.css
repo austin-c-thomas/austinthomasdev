@@ -1,27 +1,39 @@
 :root {
-  /* Surfaces: light paper with quiet atmosphere (not a flat fill) */
-  --color-paper: #f4f1ea;
-  --color-ink: #1a1f1e;
-  --color-ink-muted: #4a524f;
-  --color-accent: #0f6b6b;
-  --color-accent-hover: #0c5555;
-  --color-border: rgba(26, 31, 30, 0.12);
-  --page-atmosphere:
-    radial-gradient(120% 80% at 12% -10%, rgba(15, 107, 107, 0.09), transparent 55%),
-    radial-gradient(90% 60% at 100% 0%, rgba(26, 31, 30, 0.05), transparent 50%),
-    linear-gradient(180deg, #f7f4ee 0%, var(--color-paper) 40%, #efebe3 100%);
+  /* Light body */
+  --color-paper: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-ink: #0c1222;
+  --color-ink-soft: #3d4a5c;
+  --color-ink-muted: #66768a;
+  --color-border: #e7ebf0;
+  --color-border-strong: #d5dce5;
+  --color-accent: #0f766e;
+  --color-accent-hover: #0d9488;
+  --color-accent-bright: #14b8a6;
+  --color-side: #f8fafc;
+  --shadow-panel: 0 1px 2px rgba(12, 18, 34, 0.04), 0 16px 40px rgba(12, 18, 34, 0.07);
 
-  --font-display: "Newsreader", "Source Serif 4", Georgia, serif;
-  --font-body: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  /* Dark hero / nav */
+  --color-dark: #070b14;
+  --color-dark-2: #0e1524;
+  --color-hero-ink: #eef3f8;
+  --color-hero-muted: #9aabbd;
+  --color-hero-line: rgba(255, 255, 255, 0.1);
+  --hero-atmosphere: linear-gradient(165deg, #0a101c 0%, var(--color-dark) 45%, #0a1622 100%);
 
-  --font-size-display: clamp(2.5rem, 5vw, 3.75rem);
-  --font-size-h2: clamp(1.75rem, 3vw, 2.25rem);
-  --font-size-lead: clamp(1.125rem, 2vw, 1.35rem);
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --font-size-display: clamp(2.35rem, 4.8vw, 3.55rem);
+  --font-size-h2: clamp(1.5rem, 2.5vw, 1.85rem);
+  --font-size-lead: 1.08rem;
   --font-size-body: 1.0625rem;
-  --font-size-small: 0.9375rem;
-  --font-size-nav: 0.9375rem;
+  --font-size-small: 0.875rem;
+  --font-size-nav: 0.9rem;
+  --font-size-mono: 0.72rem;
 
-  --line-height-display: 1.15;
+  --line-height-display: 1.05;
   --line-height-body: 1.6;
 
   --space-1: 0.25rem;
@@ -31,12 +43,16 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 4.5rem;
-  --space-9: 6rem;
+  --space-8: 3.75rem;
+  --space-9: 5.5rem;
 
-  --content-max: 42rem;
-  --page-max: 72rem;
-  --page-gutter: clamp(1.25rem, 4vw, 3rem);
-  --nav-height: 3.5rem;
-  --focus-ring: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-accent);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --content-max: 40rem;
+  --page-max: 70rem;
+  --page-gutter: clamp(1rem, 4vw, 2rem);
+  --nav-height: 4rem;
+  --tap-min: 2.625rem;
+  --focus-ring: 0 0 0 2px var(--color-dark), 0 0 0 4px var(--color-accent-bright);
+  --focus-ring-light: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-accent);
 }

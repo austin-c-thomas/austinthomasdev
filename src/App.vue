@@ -1,15 +1,15 @@
 <template>
   <SiteNav />
-  <main>
+
+  <div class="hero-band">
     <HeroSection />
+  </div>
 
-    <CaseStudySection
-      v-for="project in projects"
-      :key="project.id"
-      :project="project"
-    />
-
-    <AboutContactSection />
+  <main class="site-main">
+    <ExperienceSection />
+    <ProjectsSection />
+    <AboutSection />
+    <ContactSection />
   </main>
   <SiteFooter />
 </template>
@@ -17,8 +17,16 @@
 <script setup>
 import SiteNav from '@/components/SiteNav.vue'
 import HeroSection from '@/components/HeroSection.vue'
-import CaseStudySection from '@/components/CaseStudySection.vue'
-import AboutContactSection from '@/components/AboutContactSection.vue'
+import ExperienceSection from '@/components/ExperienceSection.vue'
+import ProjectsSection from '@/components/ProjectsSection.vue'
+import AboutSection from '@/components/AboutSection.vue'
+import ContactSection from '@/components/ContactSection.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
-import { projects } from '@/content/projects.js'
 </script>
+
+<style scoped>
+.hero-band {
+  color: var(--color-hero-ink);
+  background: var(--hero-atmosphere);
+}
+</style>
