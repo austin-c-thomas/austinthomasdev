@@ -406,8 +406,25 @@ const onListKeydown = (event) => {
 
 .project__link {
   display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   margin-bottom: var(--space-4);
+  color: var(--color-accent);
   font-weight: 700;
+  text-decoration: none;
+}
+
+.project__link::after {
+  content: '→';
+  transition: transform 0.15s ease;
+}
+
+.project__link:hover {
+  color: var(--color-accent-hover);
+}
+
+.project__link:hover::after {
+  transform: translateX(0.2rem);
 }
 
 .project__specs {

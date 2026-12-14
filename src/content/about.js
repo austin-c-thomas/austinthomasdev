@@ -7,7 +7,6 @@ export const about = {
   ],
   facts: [
     { label: 'Based in', value: 'San Marcos, CA' },
-    { label: 'At Ezoic since', value: '2021' },
     { label: 'Focus', value: 'Full stack + applied AI' },
   ],
   stackLabel: 'What I work with',
@@ -17,7 +16,9 @@ export const about = {
     { group: 'Infrastructure', items: ['AWS', 'Terraform', 'Docker'] },
     {
       group: 'AI',
-      items: ['OpenAI + Anthropic APIs', 'Agent pipelines', 'Evaluation frameworks', 'OpenSearch vector + hybrid'],
+      // Named providers beat a vague "LLM APIs" for resume filters; the "I build
+      // clients and evals from scratch" story lives in the projects and AI section.
+      items: ['OpenAI', 'Anthropic', 'OpenSearch', 'Cursor', 'Claude Code'],
     },
   ],
   photoAlt: 'Austin Thomas',

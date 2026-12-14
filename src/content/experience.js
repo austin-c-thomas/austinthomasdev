@@ -17,7 +17,7 @@ export const experience = [
           'Owned the ground-up rewrite of support.ezoic.com, moving a PHP7-locked codebase to Go, Vue 3, and new Terraform infrastructure.',
           'Built the eval system that decides which support topics the AI can answer on its own, and the pipeline that turned manual site reviews into a quick sign-off.',
         ],
-        projects: ['support-agent', 'support-site', 'triage-eval', 'site-quality'],
+        projects: ['support-agent', 'support-site', 'triage-eval', 'site-quality', 'content-audit'],
       },
       {
         title: 'Software Engineer',
@@ -32,7 +32,7 @@ export const experience = [
           'Noticed every contractor-facing system handled auth on its own, then proposed and built one shared system.',
           'Found the support platform storing PII in plaintext a few months in and owned the remediation, with zero data loss.',
         ],
-        projects: ['support-agent', 'knowledge-base', 'email-processor', 'contractor-login', 'pii-sweep'],
+        projects: ['support-agent', 'email-processor', 'contractor-login', 'pii-sweep'],
       },
     ],
   },

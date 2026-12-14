@@ -13,9 +13,14 @@ export const links = {
 
 export const hero = {
   headline: 'Austin Thomas',
-  tagline: 'I build production systems end to end, and I measure whether they worked.',
+  tagline: 'I build and own production systems and AI tools end to end.',
   statement:
-    'Since 2021 I\'ve built the platform behind publisher support at Ezoic: Go services, Vue apps, the AWS infrastructure under them, and the AI agents that now handle about three quarters of inbound support. The AI work alone has saved more than 21,000 staff hours.',
+    'I\'ve spent the last five years building support platforms end to end: Go services, Vue apps, cloud infrastructure, and production AI tools that have saved more than 21,000 staff hours.',
+  metrics: [
+    { value: '21,000+', label: 'staff hours saved' },
+    { value: '5', label: 'production AI systems' },
+    { value: '3+', label: 'years shipping production AI' },
+  ],
   primaryCta: {
     label: 'View resume',
     href: links.resume,

@@ -28,7 +28,7 @@
 
         <ol class="roles">
           <li
-            v-for="(role, index) in company.roles"
+            v-for="role in company.roles"
             :key="role.title"
             class="role"
             :class="{ 'is-current': role.to === 'Present' }"
@@ -37,9 +37,6 @@
 
             <div class="role__head">
               <h4 class="role__title">{{ role.title }}</h4>
-              <span v-if="index === 0 && company.roles.length > 1" class="role__badge">
-                Promoted {{ role.from }}
-              </span>
               <p class="role__dates">{{ role.from }} – {{ role.to }}</p>
             </div>
 
@@ -49,16 +46,18 @@
               <li v-for="(bullet, bulletIndex) in role.bullets" :key="bulletIndex">{{ bullet }}</li>
             </ul>
 
-            <p v-if="role.projects.length" class="role__projects">
-              <span class="role__projects-label">Related projects</span>
-              <a
-                v-for="id in role.projects"
-                :key="id"
-                class="role__project"
-                href="#projects"
-                @click="openProject(id)"
-              >{{ projectTitle(id) }}</a>
-            </p>
+            <div v-if="role.projects.length" class="role__projects">
+              <p class="role__projects-label">Related projects</p>
+              <div class="role__project-list">
+                <a
+                  v-for="id in role.projects"
+                  :key="id"
+                  class="role__project"
+                  href="#projects"
+                  @click="openProject(id)"
+                >{{ projectTitle(id) }}</a>
+              </div>
+            </div>
           </li>
         </ol>
       </li>
@@ -223,15 +222,6 @@ const openProject = (id) => {
   color: var(--color-ink);
 }
 
-.role__badge {
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(20, 184, 166, 0.12);
-  color: var(--color-accent);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
 .role__dates {
   margin-left: auto;
   font-family: var(--font-mono);
@@ -268,10 +258,8 @@ const openProject = (id) => {
 }
 
 .role__projects {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
+  display: grid;
+  gap: 0.55rem;
 }
 
 .role__projects-label {
@@ -280,7 +268,12 @@ const openProject = (id) => {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
-  margin-right: 0.35rem;
+}
+
+.role__project-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 .role__project {

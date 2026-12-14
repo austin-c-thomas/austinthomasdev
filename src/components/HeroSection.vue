@@ -19,6 +19,13 @@
       <p class="hero__tagline">{{ hero.tagline }}</p>
       <p class="hero__statement">{{ hero.statement }}</p>
 
+      <dl v-if="hero.metrics?.length" class="hero__metrics">
+        <div v-for="metric in hero.metrics" :key="metric.label" class="hero__metric">
+          <dt>{{ metric.label }}</dt>
+          <dd>{{ metric.value }}</dd>
+        </div>
+      </dl>
+
       <div class="hero__ctas">
         <a
           class="hero__cta hero__cta--primary"
@@ -269,7 +276,42 @@ onUnmounted(() => {
   font-size: var(--font-size-lead);
   line-height: 1.6;
   max-width: 38rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  max-width: 28rem;
   margin-bottom: 2rem;
+  border: 1px solid var(--color-hero-line);
+  background: var(--color-hero-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hero__metric {
+  flex: 1 1 8rem;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 0.85rem 1.1rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.hero__metric dd {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-hero-ink);
+  margin-bottom: 0.15rem;
+}
+
+.hero__metric dt {
+  color: var(--color-hero-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .hero__ctas {
