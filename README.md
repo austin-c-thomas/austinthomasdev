@@ -31,6 +31,7 @@ Page copy lives in plain modules under `src/content/`:
 - `about.js` — about paragraphs, current stack, photo alt, links
 - `experience.js` — work history timeline
 - `projects.js` — project highlights and their groups
+- `ai.js` — AI section switch labels and both panels
 - `nav.js` — section anchors and nav labels
 
 Section components stay thin and read from those modules.

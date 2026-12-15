@@ -7,7 +7,7 @@
     aria-labelledby="contact-title"
   >
     <div class="contact__panel">
-      <p class="contact__index">04 · Contact</p>
+      <p class="contact__index">05 · Contact</p>
       <h2 id="contact-title" class="contact__title">{{ contact.title }}</h2>
       <p class="contact__blurb">{{ contact.blurb }}</p>
 

@@ -6,7 +6,7 @@
     :class="{ 'is-in-view': isInView }"
     aria-labelledby="about-title"
   >
-    <SectionHeader index="03" title="About me" heading-id="about-title" />
+    <SectionHeader index="04" title="About me" heading-id="about-title" />
 
     <div class="about__layout">
       <aside class="about__profile">

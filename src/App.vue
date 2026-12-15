@@ -8,6 +8,7 @@
   <main class="site-main">
     <ExperienceSection />
     <ProjectsSection />
+    <AiSection />
     <AboutSection />
     <ContactSection />
   </main>
@@ -19,6 +20,7 @@ import SiteNav from '@/components/SiteNav.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import ExperienceSection from '@/components/ExperienceSection.vue'
 import ProjectsSection from '@/components/ProjectsSection.vue'
+import AiSection from '@/components/AiSection.vue'
 import AboutSection from '@/components/AboutSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
