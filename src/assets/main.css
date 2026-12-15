@@ -1,32 +1,72 @@
-@import './base.css';
-@import './animate.css';
-@import './link.css';
+@import './tokens.css';
+@import './motion.css';
 
-* {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.v-btn {
-    text-transform: none;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
 }
 
-.project-list-item {
-    padding: 0 !important;
-    padding-inline: 0 !important;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-.project-list-item .v-list-item__prepend {
-    height: 100%;
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  min-height: 100vh;
 }
 
-@media screen and (max-width: 450px) {
-    .v-timeline-divider {
-        display: none;
-    }
+a {
+  color: var(--color-accent);
+}
 
-    .v-timeline-item__body {
-        padding: 0 !important;
-    }
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-light);
+}
+
+/* Sections only take programmatic focus from nav links; a ring around a whole section is noise. */
+section[tabindex="-1"]:focus-visible {
+  box-shadow: none;
+}
+
+.page {
+  width: min(100%, var(--page-max));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.site-main {
+  background: var(--color-paper);
+}
+
+@media (max-width: 449px) {
+  :root {
+    --font-size-body: 1rem;
+    --space-8: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 4rem;
+  }
 }

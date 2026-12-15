@@ -1,67 +1,34 @@
 <template>
-    <WelcomeScreen v-if="showWelcomeScreen"></WelcomeScreen>
-    <Transition name="fade">
-        <VApp>
-            <SiteHeader></SiteHeader>
-            <VMain>
-                <FlexContainer class="app-content" direction="column" horizontal-align="center">
-                
-                <SectionWrapper id="welcome">
-                    <WelcomeView></WelcomeView>
-                </SectionWrapper>
+  <SiteNav />
 
-                <SectionView 
-                    v-for="section in sections" 
-                    :key="section.id" 
-                    :section="section"
-                ></SectionView>
+  <div class="hero-band">
+    <HeroSection />
+  </div>
 
-                </FlexContainer>
-            </VMain>
-            <SiteFooter></SiteFooter>
-        </VApp>
-    </Transition>
+  <main class="site-main">
+    <ExperienceSection />
+    <ProjectsSection />
+    <AiSection />
+    <AboutSection />
+    <ContactSection />
+  </main>
+  <SiteFooter />
 </template>
-  
+
 <script setup>
-import { ref, computed, onMounted } from 'vue';
-import { useStore } from 'vuex';
-import WelcomeScreen from '@/components/WelcomeScreen/WelcomeScreen.vue';
-import SiteHeader from '@/components/SiteHeader/SiteHeader.vue';
-import WelcomeView from '@/views/WelcomeView.vue';
-import SectionWrapper from '@/components/Section/SectionWrapper.vue';
-import SectionView from '@/components/Section/SectionView.vue';
-import SiteFooter from '@/components/SiteFooter/SiteFooter.vue';
-
-const store = useStore();
-const sections = computed(() => store.getters.sections);
-
-const showWelcomeScreen = ref(true);
-
-onMounted(async () => {
-    // showWelcomeScreen.value = false;
-    setTimeout(() => {
-        showWelcomeScreen.value = false;
-    }, 2000);
-})
+import SiteNav from '@/components/SiteNav.vue'
+import HeroSection from '@/components/HeroSection.vue'
+import ExperienceSection from '@/components/ExperienceSection.vue'
+import ProjectsSection from '@/components/ProjectsSection.vue'
+import AiSection from '@/components/AiSection.vue'
+import AboutSection from '@/components/AboutSection.vue'
+import ContactSection from '@/components/ContactSection.vue'
+import SiteFooter from '@/components/SiteFooter.vue'
 </script>
-  
-<style scoped>
-.v-main {
-    padding-top: 0;
-}
-  
-.fade-enter-active,
-.fade-leave-active {
-    transition: opacity 1s ease;
-}
-  
-.fade-enter-from,
-.fade-leave-to {
-    opacity: 0;
-}
 
-#welcome {
-    min-height: 100vh;
+<style scoped>
+.hero-band {
+  color: var(--color-hero-ink);
+  background: var(--hero-atmosphere);
 }
 </style>
