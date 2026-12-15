@@ -6,62 +6,51 @@
     :class="{ 'is-in-view': isInView }"
     aria-labelledby="experience-title"
   >
-    <SectionHeader index="01" title="Work history" heading-id="experience-title" />
+    <SectionHeader index="01" title="Experience" heading-id="experience-title" />
 
-    <ol class="companies">
-      <li v-for="company in experience" :key="company.company" class="company">
-        <header class="company__meta">
-          <div class="company__meta-inner">
-          <h3 class="company__name">
-            <a
-              v-if="company.companyLink"
-              :href="company.companyLink"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ company.company }}</a>
-            <template v-else>{{ company.company }}</template>
-          </h3>
-          <p class="company__about">{{ company.about }}</p>
-          <p class="company__dates">{{ company.from }} – {{ company.to }}</p>
-          </div>
-        </header>
+    <div class="timeline-card">
+      <ol class="roles">
+        <li
+          v-for="role in experience"
+          :key="`${role.title}-${role.from}`"
+          class="role"
+          :class="{ 'is-current': role.to === 'Present' }"
+        >
+          <span class="role__dot" aria-hidden="true"></span>
 
-        <ol class="roles">
-          <li
-            v-for="role in company.roles"
-            :key="role.title"
-            class="role"
-            :class="{ 'is-current': role.to === 'Present' }"
-          >
-            <span class="role__dot" aria-hidden="true"></span>
-
-            <div class="role__head">
-              <h4 class="role__title">{{ role.title }}</h4>
-              <p class="role__dates">{{ role.from }} – {{ role.to }}</p>
-            </div>
-
-            <p v-if="role.summary" class="role__summary">{{ role.summary }}</p>
-
-            <ul class="role__bullets">
-              <li v-for="(bullet, bulletIndex) in role.bullets" :key="bulletIndex">{{ bullet }}</li>
-            </ul>
-
-            <div v-if="role.projects.length" class="role__projects">
-              <p class="role__projects-label">Related projects</p>
-              <div class="role__project-list">
+          <header class="role__head">
+            <h3 class="role__title">
+              {{ role.title }}
+              <template v-if="role.company">
+                <span class="role__at">·</span>
                 <a
-                  v-for="id in role.projects"
-                  :key="id"
-                  class="role__project"
-                  href="#projects"
-                  @click="openProject(id)"
-                >{{ projectTitle(id) }}</a>
-              </div>
+                  class="role__company"
+                  :href="role.companyLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ role.company }}</a>
+              </template>
+            </h3>
+            <p class="role__dates">{{ role.from }} – {{ role.to }}</p>
+          </header>
+
+          <p class="role__summary">{{ role.summary }}</p>
+
+          <div v-if="role.projects.length" class="role__projects">
+            <p class="role__projects-label">Related projects</p>
+            <div class="role__project-list">
+              <a
+                v-for="id in role.projects"
+                :key="id"
+                class="role__project"
+                href="#projects"
+                @click="openProject(id)"
+              >{{ projectTitle(id) }}</a>
             </div>
-          </li>
-        </ol>
-      </li>
-    </ol>
+          </div>
+        </li>
+      </ol>
+    </div>
   </section>
 </template>
 
@@ -84,8 +73,8 @@ const openProject = (id) => {
   selectProject(id)
   setTimeout(() => {
     const tab = document.getElementById(`tab-${id}`)
-    const target = tab?.offsetParent ? tab : document.querySelector('#projects select')
-    target?.focus({ preventScroll: true })
+    const targetEl = tab?.offsetParent ? tab : document.querySelector('#projects select')
+    targetEl?.focus({ preventScroll: true })
   })
 }
 </script>
@@ -95,67 +84,16 @@ const openProject = (id) => {
   padding-block: var(--space-9) var(--space-8);
 }
 
-.companies {
-  list-style: none;
-  display: grid;
-  gap: var(--space-6);
-}
-
-.company {
-  display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
+.timeline-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 18px;
   box-shadow: var(--shadow-panel);
-  /* clip, not hidden: hidden would make this the scroll container and stop the sticky company meta */
-  overflow: clip;
-}
-
-.company__meta {
-  padding: 1.6rem 1.5rem;
-  background: var(--color-side);
-  border-right: 1px solid var(--color-border);
-}
-
-.company__meta-inner {
-  position: sticky;
-  top: calc(var(--nav-height) + 1.6rem);
-}
-
-.company__name {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  color: var(--color-ink);
-  margin-bottom: 0.35rem;
-}
-
-.company__name a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.company__name a:hover {
-  color: var(--color-accent);
-}
-
-.company__about {
-  color: var(--color-ink-muted);
-  font-size: 0.9rem;
-  line-height: 1.45;
-  margin-bottom: 0.9rem;
-}
-
-.company__dates {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--color-ink-soft);
 }
 
 .roles {
   --dot-left: -1.95rem;
+  --spine-x: calc(var(--dot-left) + 0.4rem - 1px);
 
   list-style: none;
   padding: 1.6rem 1.6rem 1.6rem 3.1rem;
@@ -165,25 +103,48 @@ const openProject = (id) => {
   position: relative;
 }
 
-.role:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--dot-left) + 0.4rem - 1px);
-  top: 1.15rem;
-  bottom: calc(-2 * var(--space-6) - 0.35rem);
-  width: 2px;
-  background: linear-gradient(var(--color-accent-bright), var(--color-border-strong));
-  border-radius: 2px;
-}
-
-.role + .role:not(:last-child)::before {
-  top: calc(var(--space-6) + 1.15rem);
-}
-
 .role + .role {
   margin-top: var(--space-6);
   padding-top: var(--space-6);
-  border-top: 1px dashed var(--color-border-strong);
+}
+
+/* Spine below this dot through the gap to the next role. */
+.role:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: var(--spine-x);
+  top: 0.75rem;
+  bottom: calc(-1 * var(--space-6));
+  width: 2px;
+  background: var(--color-border-strong);
+  border-radius: 2px;
+  z-index: 0;
+}
+
+.role + .role:not(:last-child)::before {
+  top: calc(var(--space-6) + 0.75rem);
+}
+
+/* Segment above this dot so the previous gap meets the hollow markers. */
+.role + .role::after {
+  content: '';
+  position: absolute;
+  left: var(--spine-x);
+  top: 0;
+  height: calc(var(--space-6) + 0.75rem);
+  width: 2px;
+  background: var(--color-border-strong);
+  border-radius: 2px;
+  z-index: 0;
+}
+
+/* Accent only from the current role down into the next. */
+.role.is-current:not(:last-child)::before {
+  background: linear-gradient(var(--color-accent-bright), var(--color-accent));
+}
+
+.role.is-current + .role::after {
+  background: linear-gradient(var(--color-accent), var(--color-border-strong));
 }
 
 .role__dot {
@@ -195,6 +156,7 @@ const openProject = (id) => {
   border-radius: 50%;
   background: var(--color-surface);
   border: 2px solid var(--color-border-strong);
+  z-index: 1;
 }
 
 .role + .role .role__dot {
@@ -210,9 +172,9 @@ const openProject = (id) => {
 .role__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.7rem;
-  margin-bottom: 0.6rem;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+  margin-bottom: 0.7rem;
 }
 
 .role__title {
@@ -220,6 +182,22 @@ const openProject = (id) => {
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--color-ink);
+}
+
+.role__at {
+  color: var(--color-ink-muted);
+  font-weight: 600;
+  margin-inline: 0.15rem 0.35rem;
+}
+
+.role__company {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.role__company:hover {
+  text-decoration: underline;
 }
 
 .role__dates {
@@ -230,31 +208,10 @@ const openProject = (id) => {
 }
 
 .role__summary {
-  color: var(--color-ink);
-  margin-bottom: 0.85rem;
-}
-
-.role__bullets {
-  list-style: none;
-  display: grid;
-  gap: 0.55rem;
-  margin-bottom: 1.1rem;
-}
-
-.role__bullets li {
-  position: relative;
-  padding-left: 1.1rem;
   color: var(--color-ink-soft);
-}
-
-.role__bullets li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 6px;
-  height: 2px;
-  background: var(--color-accent-bright);
+  line-height: 1.65;
+  max-width: 46rem;
+  margin-bottom: 1.1rem;
 }
 
 .role__projects {
@@ -309,24 +266,6 @@ const openProject = (id) => {
 }
 
 @media (max-width: 767px) {
-  .company {
-    grid-template-columns: 1fr;
-  }
-
-  .company__meta-inner {
-    display: contents;
-  }
-
-  .company__meta {
-    padding: 1.1rem 1.25rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .company__about {
-    margin-bottom: 0.4rem;
-  }
-
   .roles {
     --dot-left: -1.75rem;
 

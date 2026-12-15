@@ -222,18 +222,6 @@ const onSwitchKeydown = (event) => {
   color: var(--color-ink-soft);
   font-size: 1.08rem;
   line-height: 1.65;
-  margin-bottom: 0.9rem;
-}
-
-.ai__lead p:first-child {
-  color: var(--color-ink);
-  font-size: 1.2rem;
-  font-weight: 650;
-  line-height: 1.5;
-  letter-spacing: -0.015em;
-}
-
-.ai__lead p:last-child {
   margin-bottom: 0;
 }
 

@@ -5,8 +5,7 @@ export const aiSection = {
       id: 'product',
       label: 'AI in the product',
       lead: [
-        'Normal software is deterministic: you want the same outcome every time, so you write logic that gets you there. AI is not. The goal does not change. You still aim as close to that outcome as you can, while building around something that will never be 100%.',
-        'Good AI engineering, to me, is obsessing over that gap: what the needle actually is, which parts need judgment, and how you know you moved it.',
+        'Good AI engineering, to me, is obsessing over the gap: what the needle actually is, which parts need judgment, and how you know you moved it.',
       ],
       proofs: [
         {
@@ -33,7 +32,6 @@ export const aiSection = {
       id: 'workflow',
       label: 'AI in my workflow',
       lead: [
-        'I\'m for agentic coding. It\'s here, it\'s not going away, and it changed the job the way other tools have before: same quality bar, much higher output expectation.',
         'The hard problem is not "can an agent write code?" It\'s how to run more work in parallel without spending all day reviewing imperfect diffs.',
       ],
       proofs: [

@@ -6,7 +6,7 @@
     :class="{ 'is-in-view': isInView }"
     aria-labelledby="projects-title"
   >
-    <SectionHeader index="02" title="Project highlights" heading-id="projects-title" />
+    <SectionHeader index="02" title="Projects" heading-id="projects-title" />
 
     <div class="projects__browser">
       <div ref="picker" class="projects__picker">
@@ -557,10 +557,11 @@ const onListKeydown = (event) => {
     cursor: pointer;
   }
 
+  /* Native select already shows the chosen project; no extra ring on tap. */
+  .projects__select select:focus,
   .projects__select select:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 4px;
-    border-radius: 4px;
+    outline: none;
+    box-shadow: none;
   }
 }
 </style>
