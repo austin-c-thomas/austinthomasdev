@@ -92,6 +92,7 @@ export const projects = [
       { value: '4.6 → 0', label: 'infra alarms a month' },
       { value: '~33%', label: 'lower AWS hosting cost' },
     ],
+    url: 'https://support.ezoic.com',
     body: [
       'The old site ran on an open-source helpdesk that was stuck on PHP7. I owned the rewrite: a Go backend, a Vue 3 staff UI, a thinner redesigned client UI, and new Terraform infrastructure behind a WAF and CSP.',
       'Before launch I did a security pass on auth, sessions, CSRF, headers, and file downloads, and moved build and deploy config into the repo.',

@@ -1,58 +1,33 @@
+// One narrative per role (site is not a resume). Project chips still link into highlights.
 export const experience = [
   {
+    title: 'Senior Software Engineer',
     company: 'Ezoic',
     companyLink: 'https://ezoic.com',
-    about: 'Ad-tech platform for website publishers',
-    from: '2021',
+    from: '2025',
     to: 'Present',
-    roles: [
-      {
-        title: 'Senior Software Engineer',
-        from: '2025',
-        to: 'Present',
-        summary:
-          'Engineering lead for Publisher Success & Support. I set the roadmap, run architecture reviews, and work with product, support, and platform on what gets built next.',
-        bullets: [
-          'Grew the publisher support agent from a 2023 RAG chatbot into an agent platform that handles about 3/4 of inbound support.',
-          'Owned the ground-up rewrite of support.ezoic.com, moving a PHP7-locked codebase to Go, Vue 3, and new Terraform infrastructure.',
-          'Built the eval system that decides which support topics the AI can answer on its own, and the pipeline that turned manual site reviews into a quick sign-off.',
-        ],
-        projects: ['support-agent', 'support-site', 'triage-eval', 'site-quality', 'content-audit'],
-      },
-      {
-        title: 'Software Engineer',
-        from: '2021',
-        to: '2025',
-        summary:
-          'Full-stack engineer on the support platform: the publisher-facing tools, the internal tools support and account managers use every day, and the services behind both.',
-        bullets: [
-          'Put Ezoic\'s first LLM into production in 2023 with the support chatbot, then rebuilt the knowledge base as an authoring platform with AI writing tools.',
-          'Moved core support services from legacy PHP to Go, and ran migrations on live systems, including an API v2 cutover across about 10 consuming services and a move to OpenSearch.',
-          'Built the email ingestion system that put every publisher communication in one place.',
-          'Noticed every contractor-facing system handled auth on its own, then proposed and built one shared system.',
-          'Found the support platform storing PII in plaintext a few months in and owned the remediation, with zero data loss.',
-        ],
-        projects: ['support-agent', 'email-processor', 'contractor-login', 'pii-sweep'],
-      },
-    ],
+    summary:
+      'Engineering lead for Publisher Success & Support: roadmap, architecture reviews, and prioritization with product, support, and platform. I design, build, and own multiple production AI systems, both publisher-facing and internal: the support agent platform that handles about three quarters of inbound support, the eval system that decides when AI can answer on its own, the site-quality pipeline that turned a 45-minute review into a five-minute sign-off, and the content-audit service that keeps agent knowledge current as the product ships. Together those systems have saved more than 21,000 staff hours and still climbing. On the platform side I owned the rewrite of support.ezoic.com from a PHP7-locked helpdesk to Go, Vue 3, and Terraform, cutting 5xx errors about 97% and AWS hosting cost about a third.',
+    projects: ['support-agent', 'support-site', 'triage-eval', 'site-quality', 'content-audit'],
   },
   {
-    company: 'Freelance',
+    title: 'Software Engineer',
+    company: 'Ezoic',
+    companyLink: 'https://ezoic.com',
+    from: '2021',
+    to: '2025',
+    summary:
+      'Full-stack engineer on the support platform: publisher-facing tools, the internal tooling support and account managers use daily, and the services behind both. Put the company\'s first LLM into production in 2023 with the support chatbot, then rebuilt the knowledge base as an authoring platform with AI writing tools. Moved core services from legacy PHP to Go on live systems, including an API v2 cutover across about 10 consuming services and a move to OpenSearch. Built email ingestion so publisher mail landed in tickets instead of inboxes, proposed and shipped a shared contractor login after every contractor-facing system had grown its own auth, and owned a plaintext-PII remediation with zero data loss.',
+    projects: ['support-agent', 'email-processor', 'contractor-login', 'pii-sweep'],
+  },
+  {
+    title: 'Freelance Web Developer',
+    company: '',
     companyLink: '',
-    about: 'Client web work',
     from: '2020',
     to: '2022',
-    roles: [
-      {
-        title: 'Web Developer',
-        from: '2020',
-        to: '2022',
-        summary: '',
-        bullets: [
-          'Designed and built alignwealthmgmt.com for a San Jose financial advising firm, working directly with the client on content strategy.',
-        ],
-        projects: ['align-wealth'],
-      },
-    ],
+    summary:
+      'Designed and built alignwealthmgmt.com for a San Jose financial advising firm, working directly with the client on content strategy and the full site.',
+    projects: ['align-wealth'],
   },
 ]

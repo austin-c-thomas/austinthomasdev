@@ -19,8 +19,8 @@
       <p class="hero__tagline">{{ hero.tagline }}</p>
       <p class="hero__statement">{{ hero.statement }}</p>
 
-      <dl v-if="hero.metrics?.length" class="hero__metrics">
-        <div v-for="metric in hero.metrics" :key="metric.label" class="hero__metric">
+      <dl v-if="metrics.length" class="hero__metrics">
+        <div v-for="metric in metrics" :key="metric.label" class="hero__metric">
           <dt>{{ metric.label }}</dt>
           <dd>{{ metric.value }}</dd>
         </div>
@@ -50,7 +50,15 @@
 
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { hero, roleLabel } from '@/content/site.js'
+import { hero, roleLabel, yearsShippingProductionAi } from '@/content/site.js'
+
+const metrics = computed(() =>
+  hero.metrics.map((metric) =>
+    metric.id === 'ai-years'
+      ? { ...metric, value: yearsShippingProductionAi() }
+      : metric,
+  ),
+)
 
 const shell = ref(null)
 const canvas = ref(null)
