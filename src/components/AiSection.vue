@@ -8,9 +8,9 @@
   >
     <SectionHeader index="03" :title="aiSection.title" heading-id="ai-title" />
 
-    <div class="ai__card">
+    <div class="ai__layout">
       <div
-        class="ai__switch"
+        class="ai__tabs"
         role="tablist"
         aria-label="AI topics"
         @keydown="onSwitchKeydown"
@@ -20,7 +20,7 @@
           :id="`ai-tab-${view.id}`"
           :key="view.id"
           :ref="(el) => setTabRef(view.id, el)"
-          class="ai__switch-btn"
+          class="ai__tab"
           :class="{ 'is-active': view.id === activeId }"
           type="button"
           role="tab"
@@ -34,26 +34,35 @@
       </div>
 
       <Transition name="ai-swap" mode="out-in">
-        <div
+        <article
           :id="`ai-panel-${activeView.id}`"
           :key="activeView.id"
-          class="ai__panel"
+          class="ai__card"
           role="tabpanel"
           tabindex="0"
           :aria-labelledby="`ai-tab-${activeView.id}`"
         >
-          <div class="ai__lead">
-            <p v-for="(paragraph, index) in activeView.lead" :key="index">
-              {{ paragraph }}
-            </p>
-          </div>
+          <header class="ai__head">
+            <p class="ai__meta">{{ activeView.index }}</p>
+            <h3 class="ai__heading">{{ activeView.label }}</h3>
+          </header>
 
-          <dl class="ai__proofs">
-            <div v-for="proof in activeView.proofs" :key="proof.label" class="ai__proof">
-              <dt>{{ proof.label }}</dt>
-              <dd>{{ proof.text }}</dd>
-            </div>
-          </dl>
+          <div class="ai__body">
+            <template v-for="(block, index) in activeView.blocks" :key="index">
+              <blockquote v-if="typeof block === 'object' && block.type === 'quote'" class="ai__quote">
+                <p>“{{ block.text }}”</p>
+              </blockquote>
+              <p
+                v-else
+                :class="{
+                  'ai__lead': typeof block === 'object' && block.type === 'lead',
+                  'ai__closing': typeof block === 'object' && block.type === 'closing',
+                }"
+              >
+                {{ typeof block === 'string' ? block : block.text }}
+              </p>
+            </template>
+          </div>
 
           <footer v-if="activeView.projects" class="ai__projects">
             <p class="ai__projects-label">{{ activeView.projectsLabel }}</p>
@@ -67,7 +76,7 @@
               >{{ projectTitle(id) }}</a>
             </div>
           </footer>
-        </div>
+        </article>
       </Transition>
     </div>
   </section>
@@ -140,35 +149,38 @@ const onSwitchKeydown = (event) => {
   padding-block: var(--space-8);
 }
 
-.ai__card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
-  box-shadow: var(--shadow-panel);
-  overflow: hidden;
+.ai__layout {
+  display: grid;
+  gap: var(--space-4);
 }
 
-.ai__switch {
+.ai__tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.3rem;
-  padding: 0.55rem;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-side);
+  padding: 0.4rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-panel);
 }
 
-.ai__switch-btn {
+.ai__tab {
   position: relative;
-  min-height: 3rem;
-  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.6rem 1rem;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 10px;
   background: transparent;
   color: var(--color-ink-muted);
   font: inherit;
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: -0.015em;
+  text-align: center;
   cursor: pointer;
   transition:
     background 0.15s ease,
@@ -177,23 +189,23 @@ const onSwitchKeydown = (event) => {
     box-shadow 0.15s ease;
 }
 
-.ai__switch-btn:hover {
+.ai__tab:hover {
+  background: var(--color-side);
   color: var(--color-ink);
-  background: rgba(255, 255, 255, 0.55);
 }
 
-.ai__switch-btn.is-active {
+.ai__tab.is-active {
   background: var(--color-ink);
   border-color: var(--color-ink);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(12, 18, 34, 0.18);
+  box-shadow: 0 6px 16px rgba(12, 18, 34, 0.16);
 }
 
-.ai__switch-btn.is-active::after {
+.ai__tab.is-active::after {
   content: '';
   position: absolute;
   left: 50%;
-  bottom: 0.45rem;
+  bottom: 0.4rem;
   width: 1.25rem;
   height: 3px;
   border-radius: 999px;
@@ -201,68 +213,94 @@ const onSwitchKeydown = (event) => {
   transform: translateX(-50%);
 }
 
-.ai__switch-btn:focus-visible {
+.ai__tab:focus-visible {
   box-shadow: var(--focus-ring-light);
 }
 
-.ai__switch-btn.is-active:focus-visible {
-  box-shadow: 0 8px 20px rgba(12, 18, 34, 0.18), var(--focus-ring);
+.ai__tab.is-active:focus-visible {
+  box-shadow: 0 6px 16px rgba(12, 18, 34, 0.16), var(--focus-ring);
 }
 
-.ai__panel {
-  padding: 1.6rem 1.7rem 1.7rem;
+.ai__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
 }
 
-.ai__lead {
-  max-width: 44rem;
-  margin-bottom: var(--space-6);
+.ai__head {
+  padding: 1.6rem 2rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.ai__lead p {
+.ai__meta {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-mono);
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  margin-bottom: 0.4rem;
+}
+
+.ai__heading {
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.ai__body {
+  padding: 1.65rem 2rem 1.85rem;
+  max-width: 48rem;
+}
+
+.ai__body p {
   color: var(--color-ink-soft);
-  font-size: 1.08rem;
-  line-height: 1.65;
+  font-size: 1.03rem;
+  line-height: 1.72;
+  margin-bottom: 1.15rem;
+}
+
+.ai__body p:last-child {
   margin-bottom: 0;
 }
 
-.ai__proofs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin-bottom: var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--color-border);
+.ai__body p.ai__lead {
+  color: var(--color-ink);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
 }
 
-.ai__proof {
-  display: grid;
-  gap: 0.45rem;
-  padding: 1.1rem 1.15rem;
+.ai__body p.ai__closing {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.ai__quote {
+  margin: 1.25rem 0 1.4rem;
+  padding: 0.95rem 1.25rem;
+  border-left: 3px solid var(--color-accent-bright);
+  border-radius: 0 12px 12px 0;
   background: var(--color-side);
 }
 
-.ai__proof dt {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.ai__proof dd {
+.ai__quote p {
   color: var(--color-ink);
-  font-size: 0.98rem;
+  font-size: 1.08rem;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
 
 .ai__projects {
   display: grid;
   gap: 0.65rem;
-  padding-top: var(--space-5);
+  padding: 1.15rem 2rem 1.35rem;
   border-top: 1px solid var(--color-border);
+  background: var(--color-side);
 }
 
 .ai__projects-label {
@@ -287,7 +325,7 @@ const onSwitchKeydown = (event) => {
   padding: 0 0.7rem;
   border-radius: 8px;
   border: 1px solid var(--color-border);
-  background: var(--color-side);
+  background: var(--color-surface);
   color: var(--color-ink-soft);
   font-size: 0.84rem;
   font-weight: 600;
@@ -313,17 +351,32 @@ const onSwitchKeydown = (event) => {
 }
 
 @media (max-width: 767px) {
-  .ai__proofs {
-    grid-template-columns: 1fr;
+  .ai__tabs {
+    padding: 0.35rem;
+    gap: 0.25rem;
   }
 
-  .ai__switch-btn {
+  .ai__tab {
+    min-height: var(--tap-min);
+    padding: 0.55rem 0.65rem;
     font-size: 0.9rem;
-    padding-inline: 0.55rem;
+    line-height: 1.25;
   }
 
-  .ai__panel {
-    padding: 1.25rem;
+  .ai__tab.is-active::after {
+    display: none;
+  }
+
+  .ai__head {
+    padding: 1.3rem 1.25rem 1.05rem;
+  }
+
+  .ai__body {
+    padding: 1.25rem 1.25rem 1.45rem;
+  }
+
+  .ai__projects {
+    padding: 1rem 1.25rem 1.2rem;
   }
 }
 
